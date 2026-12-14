@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Little Star School | Nursery to 5th Class</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka (Friendly Headings) & Plus Jakarta Sans (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              green: '#16a34a',
+              greenDark: '#15803d',
+              greenLight: '#dcfce7',
+              orange: '#f97316',
+              orangeDark: '#ea580c',
+              orangeLight: '#ffedd5',
+              blue: '#0284c7',
+              blueDark: '#0369a1',
+              blueLight: '#e0f2fe',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .hero-slide {
+      transition: opacity 0.85s ease-in-out, transform 6s ease-out;
+    }
+    .hero-slide.active {
+      opacity: 1;
+      z-index: 10;
+    }
+    .hero-slide.inactive {
+      opacity: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-slide.active .slide-bg {
+      transform: scale(1.06);
+    }
+    .slide-bg {
+      transition: transform 6.5s ease-out;
+    }
+    .nav-link-active {
+      color: #f97316 !important;
+      font-weight: 700;
+    }
+    .nav-link-active::after {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #16a34a, #f97316, #0284c7);
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-orange-200 selection:text-orange-900">
+
+  <!-- TOP ANNOUNCEMENT & CONTACT BAR -->
+  <div class="bg-gradient-to-r from-green-700 via-blue-700 to-orange-600 text-white text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="tel:+917275061992" class="flex items-center gap-1.5 hover:text-orange-200 transition">
+          <i class="fa-solid fa-phone-volume text-orange-300"></i>
+          <span class="font-medium">+91 72750 61992</span>
+        </a>
+        <span class="hidden sm:inline text-white/50">|</span>
+        <a href="mailto:info@thelittlestar.com" class="flex items-center gap-1.5 hover:text-green-200 transition">
+          <i class="fa-solid fa-envelope text-green-300"></i>
+          <span class="font-medium">info@thelittlestar.com</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="bg-white/20 backdrop-blur-sm px-3 py-0.5 rounded-full font-semibold text-xs tracking-wide animate-pulse">
+          ✨ Admissions Open (Nursery to 5th Class)
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER & NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-md border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="/" data-route="/" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-green-500 via-blue-500 to-orange-500 p-0.5 shadow-lg group-hover:scale-105 transition-transform">
+            <div class="w-full h-full bg-white rounded-[14px] flex items-center justify-center">
+              <i class="fa-solid fa-star text-2xl text-orange-500 drop-shadow-sm"></i>
+            </div>
+          </div>
+          <div>
+            <span class="block font-display text-xl sm:text-2xl font-bold bg-gradient-to-r from-green-700 via-blue-700 to-orange-600 bg-clip-text text-transparent leading-tight">
+              The Little Star School
+            </span>
+            <span class="block text-[11px] sm:text-xs font-semibold text-slate-500 tracking-wider uppercase">
+              Nursery to 5th Class • Nurturing Bright Minds
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7" aria-label="Main Navigation">
+          <a href="/" data-route="/" class="nav-item text-slate-700 hover:text-green-600 font-semibold text-[15px] py-1 transition">Home</a>
+          <a href="/about-us" data-route="/about-us" class="nav-item text-slate-700 hover:text-green-600 font-semibold text-[15px] py-1 transition">About Us</a>
+          <a href="/our-services" data-route="/our-services" class="nav-item text-slate-700 hover:text-green-600 font-semibold text-[15px] py-1 transition">Our Services</a>
+          <a href="/our-projects" data-route="/our-projects" class="nav-item text-slate-700 hover:text-green-600 font-semibold text-[15px] py-1 transition">Our Projects</a>
+          <a href="/gallery" data-route="/gallery" class="nav-item text-slate-700 hover:text-green-600 font-semibold text-[15px] py-1 transition">Gallery</a>
+          <a href="/contact-us" data-route="/contact-us" class="nav-item text-slate-700 hover:text-green-600 font-semibold text-[15px] py-1 transition">Contact Us</a>
+        </nav>
+
+        <!-- Admission CTA + Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <button onclick="openAdmissionModal()" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-green-600 text-white font-bold px-5 py-2.5 rounded-full shadow-lg shadow-orange-500/30 hover:shadow-green-500/30 transition-all transform hover:-translate-y-0.5 text-sm">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Admission Form</span>
+          </button>
+
+          <button id="mobile-menu-btn" aria-label="Open Menu" class="lg:hidden p-2.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 transition">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+      <a href="/" data-route="/" class="mobile-nav-item block px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-green-50 hover:text-green-700">Home</a>
+      <a href="/about-us" data-route="/about-us" class="mobile-nav-item block px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-green-50 hover:text-green-700">About Us</a>
+      <a href="/our-services" data-route="/our-services" class="mobile-nav-item block px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-green-50 hover:text-green-700">Our Services</a>
+      <a href="/our-projects" data-route="/our-projects" class="mobile-nav-item block px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-green-50 hover:text-green-700">Our Projects</a>
+      <a href="/gallery" data-route="/gallery" class="mobile-nav-item block px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-green-50 hover:text-green-700">Gallery</a>
+      <a href="/contact-us" data-route="/contact-us" class="mobile-nav-item block px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-green-50 hover:text-green-700">Contact Us</a>
+      <div class="pt-2">
+        <button onclick="openAdmissionModal(); toggleMobileMenu(false);" class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-green-600 text-white font-bold py-3.5 rounded-xl shadow-md">
+          <i class="fa-solid fa-file-signature"></i>
+          <span>Apply for Admission Now</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- DYNAMIC VIEWPORT CONTAINER (SPA PAGES RENDER HERE) -->
+  <main id="app-content" class="min-h-screen"></main>
+
+  <!-- ADMISSION FORM MODAL (ACCESSIBLE FROM ANY PAGE) -->
+  <div id="admission-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border-2 border-green-100 overflow-hidden my-8 animate-[fadeIn_0.25s_ease-out]">
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-r from-green-600 via-blue-600 to-orange-500 p-6 text-white flex items-center justify-between">
+        <div>
+          <span class="inline-block bg-white/20 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-1">Academic Session 2026–2027</span>
+          <h3 class="text-2xl font-bold">Student Admission Inquiry Form</h3>
+          <p class="text-sm text-white/90">Nursery, LKG, UKG & Class 1st to 5th • The Little Star School</p>
+        </div>
+        <button onclick="closeAdmissionModal()" aria-label="Close Modal" class="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+
+      <!-- Modal Form Body -->
+      <div class="p-6 sm:p-8 max-h-[80vh] overflow-y-auto" id="modal-form-container"></div>
+    </div>
+  </div>
+
+  <!-- IMAGE LIGHTBOX MODAL FOR GALLERY -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-md p-4" onclick="closeLightbox()">
+    <div class="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-slate-900/70 text-white hover:bg-orange-500 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="School Activity" class="w-full max-h-[75vh] object-cover" />
+      <div class="p-5 bg-white flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span id="lightbox-tag" class="inline-block text-xs font-bold uppercase px-3 py-1 rounded-full bg-green-100 text-green-700 mb-1"></span>
+          <h4 id="lightbox-title" class="text-xl font-bold text-slate-800"></h4>
+          <p id="lightbox-desc" class="text-sm text-slate-600"></p>
+        </div>
+        <button onclick="closeLightbox(); openAdmissionModal();" class="bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold px-4 py-2 rounded-full transition">
+          Enquire About Programs
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING WHATSAPP / CALL QUICK ACTION -->
+  <div class="fixed bottom-5 right-5 z-30 flex flex-col gap-3">
+    <button onclick="openAdmissionModal()" title="Open Admission Form" class="w-14 h-14 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-xl shadow-orange-500/40 flex items-center justify-center hover:scale-110 transition-transform">
+      <i class="fa-solid fa-pen-to-square text-xl"></i>
+    </button>
+    <a href="tel:+917275061992" title="Call +91 72750 61992" class="w-14 h-14 rounded-full bg-green-600 text-white shadow-xl shadow-green-600/40 flex items-center justify-center hover:scale-110 transition-transform">
+      <i class="fa-solid fa-phone text-xl"></i>
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-300 pt-16 pb-8 border-t-4 border-orange-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+        <!-- Col 1: Brand -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-green-500 via-blue-500 to-orange-500 flex items-center justify-center text-white shadow-md">
+              <i class="fa-solid fa-star text-xl"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-white">The Little Star School</h3>
+              <p class="text-xs text-orange-400 font-semibold">Nursery to 5th Class</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed mb-5">
+            Where curiosity meets joyful learning! We provide a safe, colorful, and nurturing foundation from Nursery through Class 5th with activity-based education.
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="/contact-us" data-route="/contact-us" class="w-9 h-9 rounded-full bg-green-600/20 text-green-400 hover:bg-green-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="/contact-us" data-route="/contact-us" class="w-9 h-9 rounded-full bg-orange-600/20 text-orange-400 hover:bg-orange-500 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+            <a href="/contact-us" data-route="/contact-us" class="w-9 h-9 rounded-full bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2: Quick Navigation -->
+        <div>
+          <h4 class="text-white font-bold text-lg mb-4 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span> Quick Links
+          </h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="/" data-route="/" class="hover:text-orange-400 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-green-500"></i> Home</a></li>
+            <li><a href="/about-us" data-route="/about-us" class="hover:text-orange-400 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-green-500"></i> About Us</a></li>
+            <li><a href="/our-services" data-route="/our-services" class="hover:text-orange-400 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-green-500"></i> Our Services</a></li>
+            <li><a href="/our-projects" data-route="/our-projects" class="hover:text-orange-400 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-green-500"></i> Our Projects</a></li>
+            <li><a href="/gallery" data-route="/gallery" class="hover:text-orange-400 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-green-500"></i> Photo Gallery</a></li>
+            <li><a href="/contact-us" data-route="/contact-us" class="hover:text-orange-400 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-green-500"></i> Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Classes Offered -->
+        <div>
+          <h4 class="text-white font-bold text-lg mb-4 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Academic Wings
+          </h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+              <span>Nursery (Playgroup)</span>
+              <span class="text-xs bg-green-500/20 text-green-300 px-2 py-0.5 rounded-full">Age 3+</span>
+            </li>
+            <li class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+              <span>LKG (Lower KG)</span>
+              <span class="text-xs bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded-full">Age 4+</span>
+            </li>
+            <li class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+              <span>UKG (Upper KG)</span>
+              <span class="text-xs bg-orange-500/20 text-orange-300 px-2 py-0.5 rounded-full">Age 5+</span>
+            </li>
+            <li class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+              <span>Primary Wing (Class 1–3)</span>
+              <span class="text-xs bg-green-500/20 text-green-300 px-2 py-0.5 rounded-full">Foundation</span>
+            </li>
+            <li class="flex items-center justify-between">
+              <span>Junior Wing (Class 4–5)</span>
+              <span class="text-xs bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded-full">STEM & Arts</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contact Info -->
+        <div>
+          <h4 class="text-white font-bold text-lg mb-4 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span> Get In Touch
+          </h4>
+          <ul class="space-y-3.5 text-sm">
+            <li class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-green-500/20 text-green-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <span>The Little Star School Campus, Sunshine Knowledge Avenue, Education Enclave, India</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <a href="tel:+917275061992" class="hover:text-white font-medium">+91 72750 61992</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <a href="mailto:info@thelittlestar.com" class="hover:text-white font-medium">info@thelittlestar.com</a>
+            </li>
+            <li class="pt-1">
+              <button onclick="openAdmissionModal()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-green-600 to-blue-600 hover:from-orange-500 hover:to-orange-600 text-white font-bold text-xs uppercase tracking-wider transition shadow-md">
+                Online Admission Inquiry
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+        <p>© 2026 <strong class="text-slate-300">The Little Star School</strong> (Nursery to 5th Class). All Rights Reserved.</p>
+        <p>Designed with <span class="text-orange-500">♥</span> for Young Learners & Bright Futures</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    // =========================================================================
+    // 1. REAL PHOTOGRAPHY DATA REPOSITORY (VERIFIED HIGH-RES UNSPLASH IMAGES)
+    // =========================================================================
+    const SCHOOL_IMAGES = {
+      heroSlides: [
+        {
+          image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1920&q=85",
+          badge: "Admissions Open 2026–27 • Nursery to 5th Class",
+          title: "Where Every Child Shines Like a Bright Little Star",
+          subtitle: "A joyful, safe, and inspiring primary school environment blending playful discovery with strong academic foundations.",
+          accentColor: "green",
+          primaryBtnText: "Apply for Admission",
+          secondaryBtnText: "Explore Our Programs",
+          secondaryRoute: "/our-services"
+        },
+        {
+          image: "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1920&q=85",
+          badge: "Interactive Smart Classrooms & Caring Mentors",
+          title: "Learning Through Curiosity, Creativity & Care",
+          subtitle: "Small batch sizes with a 15:1 student-teacher ratio ensure personalized attention from Nursery through Class 5th.",
+          accentColor: "blue",
+          primaryBtnText: "Enroll Your Child",
+          secondaryBtnText: "Discover About Us",
+          secondaryRoute: "/about-us"
+        },
+        {
+          image: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1920&q=85",
+          badge: "Holistic Growth • Sports, Arts, Robotics & Values",
+          title: "Building Confident, Happy & Future-Ready Kids",
+          subtitle: "Hands-on science projects, creative art studios, phonics mastery, and outdoor sports on a secure green campus.",
+          accentColor: "orange",
+          primaryBtnText: "Book Campus Visit",
+          secondaryBtnText: "View Student Projects",
+          secondaryRoute: "/our-projects"
+        }
+      ],
+      aboutMain: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80",
+      aboutSecondary: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=900&q=80",
+      principal: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80",
+      programs: [
+        {
+          id: "nursery",
+          grade: "Nursery (Age 3–4)",
+          tag: "Early Years",
+          color: "green",
+          image: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=900&q=80",
+          summary: "Sensory play, motor skills, rhymes, storytelling, and joyful social bonding in a warm motherly environment.",
+          highlights: ["Montessori Sensory Activities", "Music, Rhythm & Movement", "Color & Shape Recognition", "Safe Soft-Play Zone"]
+        },
+        {
+          id: "kindergarten",
+          grade: "LKG & UKG (Age 4–6)",
+          tag: "Kindergarten",
+          color: "orange",
+          image: "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=900&q=80",
+          summary: "Phonics-based language building, early numeracy, creative drawing, and confidence-building stage activities.",
+          highlights: ["Jolly Phonics & Vocabulary", "Fun Number Concepts", "Clay Modeling & Origami", "Show & Tell Speaking"]
+        },
+        {
+          id: "primary",
+          grade: "Class 1st to 3rd",
+          tag: "Primary Foundation",
+          color: "blue",
+          image: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=80",
+          summary: "Strong conceptual clarity in English, Hindi, Mathematics, and Environmental Studies using interactive smart boards.",
+          highlights: ["Interactive Smart Classes", "Reading & Creative Writing", "Mental Math Games", "Moral Values & Etiquette"]
+        },
+        {
+          id: "junior",
+          grade: "Class 4th & 5th",
+          tag: "Junior Scholars",
+          color: "green",
+          image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80",
+          summary: "Project-based science experiments, computer literacy, public speaking, and Olympiad readiness.",
+          highlights: ["Junior Science & Coding Lab", "Debate & Leadership Clubs", "Olympiad & Quiz Prep", "Team Sports & Yoga"]
+        }
+      ],
+      services: [
+        {
+          title: "Smart Interactive Classrooms",
+          category: "Academics",
+          color: "blue",
+          icon: "fa-chalkboard-user",
+          image: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=80",
+          desc: "Audio-visual digital boards, colorful ergonomic furniture, and air-ventilated classrooms designed specifically for young learners."
+        },
+        {
+          title: "GPS-Enabled Safe School Transport",
+          category: "Safety & Care",
+          color: "orange",
+          icon: "fa-bus",
+          image: "https://images.unsplash.com/photo-1557223562-6c77ef16210f?auto=format&fit=crop&w=900&q=80",
+          desc: "Door-to-door school buses equipped with live GPS tracking, CCTV cameras, speed governors, and trained female attendants."
+        },
+        {
+          title: "Art, Craft & Performing Studio",
+          category: "Creativity",
+          color: "green",
+          icon: "fa-palette",
+          image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=80",
+          desc: "Dedicated spaces for painting, pottery, classical & western dance, vocal music, and annual theatrical productions."
+        },
+        {
+          title: "Junior STEM & Computer Discovery Lab",
+          category: "Innovation",
+          color: "blue",
+          icon: "fa-laptop-code",
+          image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80",
+          desc: "Age-appropriate computer basics, block coding, and hands-on science kits that turn textbook concepts into real experiments."
+        },
+        {
+          title: "Kids Library & Storytelling Corner",
+          category: "Literacy",
+          color: "orange",
+          icon: "fa-book-open-reader",
+          image: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=900&q=80",
+          desc: "Over 2,500 illustrated storybooks, encyclopedias, and cozy reading cushions to cultivate a lifelong love for reading."
+        },
+        {
+          title: "Outdoor Playground & Kids Yoga",
+          category: "Fitness",
+          color: "green",
+          icon: "fa-futbol",
+          image: "https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=900&q=80",
+          desc: "Cushioned play equipment, mini athletics track, skating, karate, and morning mindfulness yoga sessions."
+        }
+      ],
+      projects: [
+        {
+          title: "Little Green Earth – School Eco Garden",
+          grade: "Nursery to Class 5th",
+          badge: "Environmental Project",
+          color: "green",
+          image: "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=80",
+          desc: "Every student plants and nurtures their own sapling, learning composting, water conservation, and love for nature."
+        },
+        {
+          title: "Young Innovators Science & Solar Expo",
+          grade: "Class 3rd to 5th",
+          badge: "STEM Exhibition",
+          color: "blue",
+          image: "https://images.unsplash.com/photo-1567168544813-cc03465b4fa8?auto=format&fit=crop&w=900&q=80",
+          desc: "Students build working models of solar houses, rainwater harvesting, and volcano eruptions presented to parents."
+        },
+        {
+          title: "Colors of India – Cultural & Art Fest",
+          grade: "All Classes",
+          badge: "Art & Culture",
+          color: "orange",
+          image: "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=900&q=80",
+          desc: "Celebration of Indian folk art, handicrafts, traditional attire, and unity in diversity through student-made murals."
+        },
+        {
+          title: "Math Magic & Abacus Championship",
+          grade: "Class 1st to 5th",
+          badge: "Numeracy Project",
+          color: "blue",
+          image: "https://images.unsplash.com/photo-1596495578065-6e0763fa1178?auto=format&fit=crop&w=900&q=80",
+          desc: "Interactive puzzle boards, geometry town-building, and rapid mental math challenges making numbers exciting."
+        }
+      ],
+      gallery: [
+        {
+          id: 1,
+          category: "Classroom",
+          title: "Interactive Group Learning",
+          desc: "Students collaborating on creative worksheets in our sunlit classroom.",
+          image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 2,
+          category: "Art & Craft",
+          title: "Rainbow Painting Workshop",
+          desc: "Nursery and Kindergarten stars exploring colors and brush techniques.",
+          image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 3,
+          category: "Science & Lab",
+          title: "Junior Science Discovery",
+          desc: "Class 4th & 5th students conducting safe hands-on experiments.",
+          image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 4,
+          category: "Sports & Play",
+          title: "Annual Sports & Fun Race",
+          desc: "Building teamwork, sportsmanship, and physical fitness outdoors.",
+          image: "https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 5,
+          category: "Classroom",
+          title: "Storytelling & Reading Hour",
+          desc: "Developing imagination and English fluency in our cozy reading corner.",
+          image: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 6,
+          category: "Events",
+          title: "Annual Day Celebration",
+          desc: "Confident young performers shining on stage in front of proud parents.",
+          image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 7,
+          category: "Art & Craft",
+          title: "Clay & Craft Creations",
+          desc: "Fine motor skill enhancement through joyful clay modeling.",
+          image: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 8,
+          category: "Science & Lab",
+          title: "Eco-Garden Plantation Drive",
+          desc: "Students learning environmental responsibility firsthand.",
+          image: "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      testimonials: [
+        {
+          name: "Mrs. Priya Sharma",
+          role: "Mother of Aarav (Class 2nd)",
+          avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80",
+          quote: "The Little Star School transformed my son from a shy toddler into an expressive, confident speaker. The teachers treat every child like family!"
+        },
+        {
+          name: "Mr. Rajesh Verma",
+          role: "Father of Ananya (UKG) & Kabir (Class 4th)",
+          avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
+          quote: "Both of my children study here. The balance between phonics, smart-class academics, sports, and moral values is truly commendable."
+        },
+        {
+          name: "Dr. Neha Gupta",
+          role: "Mother of Myra (Nursery)",
+          avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80",
+          quote: "Hygiene, CCTV security, caring attendants, and joyful activities give us complete peace of mind as working parents."
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. REUSABLE ADMISSION FORM HTML & EMAIL ROUTING TO ishraoffice123@gmail.com
+    // =========================================================================
+    function getAdmissionFormHTML(formIdPrefix = "modal") {
+      return `
+        <form id="${formIdPrefix}-admission-form" onsubmit="handleAdmissionSubmit(event, '${formIdPrefix}')" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Student Full Name *</label>
+              <input type="text" name="student_name" required placeholder="e.g., Aarav Sharma"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none text-sm transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Class Applying For *</label>
+              <select name="class_applying" required
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm bg-white transition">
+                <option value="">-- Select Class --</option>
+                <option value="Nursery">Nursery (Age 3+)</option>
+                <option value="LKG">LKG (Age 4+)</option>
+                <option value="UKG">UKG (Age 5+)</option>
+                <option value="Class 1st">Class 1st</option>
+                <option value="Class 2nd">Class 2nd</option>
+                <option value="Class 3rd">Class 3rd</option>
+                <option value="Class 4th">Class 4th</option>
+                <option value="Class 5th">Class 5th</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Date of Birth *</label>
+              <input type="date" name="dob" required
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none text-sm transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Parent / Guardian Name *</label>
+              <input type="text" name="parent_name" required placeholder="e.g., Mr. Rajesh Sharma"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none text-sm transition" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Mobile Number *</label>
+              <input type="tel" name="phone" required placeholder="+91 98765 43210"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Parent Email Address *</label>
+              <input type="email" name="email" required placeholder="parent@example.com"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none text-sm transition" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Residential Address *</label>
+              <input type="text" name="address" required placeholder="House No., Colony, City"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none text-sm transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Previous School (If Any)</label>
+              <input type="text" name="previous_school" placeholder="Optional for Nursery"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none text-sm transition" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Additional Inquiry / Questions</label>
+            <textarea name="message" rows="2" placeholder="Ask about fee structure, transport routes, or campus tour..."
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm transition"></textarea>
+          </div>
+
+          <div id="${formIdPrefix}-form-status" class="hidden rounded-2xl p-4 text-sm"></div>
+
+          <button type="submit" id="${formIdPrefix}-submit-btn"
+            class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-green-600 via-blue-600 to-orange-500 hover:from-green-700 hover:to-orange-600 text-white font-bold text-base shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Submit Admission Inquiry</span>
+          </button>
+          <p class="text-[11px] text-center text-slate-500">
+            Your admission inquiry will be sent directly to our admissions desk (<span class="font-semibold text-slate-700">ishraoffice123@gmail.com</span>).
+          </p>
+        </form>
+      `;
+    }
+
+    async function handleAdmissionSubmit(event, prefix) {
+      event.preventDefault();
+      const form = event.target;
+      const btn = document.getElementById(`${prefix}-submit-btn`);
+      const statusBox = document.getElementById(`${prefix}-form-status`);
+
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+
+      const originalBtnHTML = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Sending Admission Inquiry...</span>`;
+
+      const emailSubject = `New Admission Inquiry - ${data.student_name} (${data.class_applying}) | The Little Star School`;
+      const formattedBody =
+        `NEW ADMISSION INQUIRY - THE LITTLE STAR SCHOOL\n` +
+        `--------------------------------------------------\n` +
+        `Student Name: ${data.student_name}\n` +
+        `Class Applying For: ${data.class_applying}\n` +
+        `Date of Birth: ${data.dob}\n` +
+        `Parent/Guardian Name: ${data.parent_name}\n` +
+        `Phone Number: ${data.phone}\n` +
+        `Parent Email: ${data.email}\n` +
+        `Address: ${data.address}\n` +
+        `Previous School: ${data.previous_school || 'N/A'}\n` +
+        `Message / Query: ${data.message || 'Please share admission details and fee structure.'}\n` +
+        `--------------------------------------------------\n` +
+        `Submitted via The Little Star School Website`;
+
+      const mailtoLink = `mailto:ishraoffice123@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(formattedBody)}`;
+
+      try {
+        const response = await fetch("https://formsubmit.co/ajax/ishraoffice123@gmail.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            _subject: emailSubject,
+            _template: "table",
+            _captcha: "false",
+            School: "The Little Star School (Nursery to 5th Class)",
+            Student_Name: data.student_name,
+            Class_Applying_For: data.class_applying,
+            Date_Of_Birth: data.dob,
+            Parent_Guardian_Name: data.parent_name,
+            Phone_Number: data.phone,
+            Parent_Email: data.email,
+            Address: data.address,
+            Previous_School: data.previous_school || "N/A",
+            Inquiry_Message: data.message || "General Admission Inquiry"
+          })
+        });
+
+        statusBox.classList.remove("hidden");
+        if (response.ok) {
+          statusBox.className = "rounded-2xl p-4 text-sm bg-green-50 border border-green-200 text-green-800";
+          statusBox.innerHTML = `
+            <div class="flex items-start gap-3">
+              <i class="fa-solid fa-circle-check text-green-600 text-xl mt-0.5"></i>
+              <div>
+                <p class="font-bold text-green-900">Admission Inquiry Sent Successfully!</p>
+                <p class="mt-1">Thank you, <strong>${data.parent_name}</strong>. Your inquiry for <strong>${data.student_name} (${data.class_applying})</strong> has been dispatched to <strong>ishraoffice123@gmail.com</strong>. Our admissions counselor will contact you shortly on <strong>${data.phone}</strong>.</p>
+                <a href="${mailtoLink}" class="inline-flex items-center gap-1.5 mt-2 text-xs font-bold text-blue-700 underline hover:text-orange-600">
+                  <i class="fa-solid fa-envelope"></i> Also open in your default Email App
+                </a>
+              </div>
+            </div>
+          `;
+          form.reset();
+        } else {
+          throw new Error("FormSubmit returned non-200");
+        }
+      } catch (err) {
+        statusBox.classList.remove("hidden");
+        statusBox.className = "rounded-2xl p-4 text-sm bg-orange-50 border border-orange-200 text-orange-900";
+        statusBox.innerHTML = `
+          <div class="flex items-start gap-3">
+            <i class="fa-solid fa-paper-plane text-orange-600 text-xl mt-0.5"></i>
+            <div>
+              <p class="font-bold">Inquiry Recorded! Click below to send directly via your Email App:</p>
+              <p class="mt-1 text-xs">We have prepared your complete admission application for <strong>ishraoffice123@gmail.com</strong>.</p>
+              <a href="${mailtoLink}" class="inline-flex items-center gap-2 mt-3 bg-orange-600 text-white font-bold px-4 py-2 rounded-xl text-xs hover:bg-green-600 transition">
+                <i class="fa-solid fa-envelope-open-text"></i> Send Email to ishraoffice123@gmail.com
+              </a>
+            </div>
+          </div>
+        `;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalBtnHTML;
+      }
+    }
+
+    async function handleContactSubmit(event) {
+      event.preventDefault();
+      const form = event.target;
+      const btn = document.getElementById("contact-submit-btn");
+      const statusBox = document.getElementById("contact-form-status");
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      const originalBtnHTML = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Sending Message...</span>`;
+
+      const emailSubject = `Website Inquiry: ${data.subject} - ${data.name} | The Little Star School`;
+      const mailtoLink = `mailto:ishraoffice123@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(
+        `Name: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\nSubject: ${data.subject}\n\nMessage:\n${data.message}`
+      )}`;
+
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/ishraoffice123@gmail.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: emailSubject,
+            _template: "table",
+            _captcha: "false",
+            Name: data.name,
+            Phone: data.phone,
+            Email: data.email,
+            Subject: data.subject,
+            Message: data.message
+          })
+        });
+
+        statusBox.classList.remove("hidden");
+        if (res.ok) {
+          statusBox.className = "rounded-2xl p-4 text-sm bg-green-50 border border-green-200 text-green-800";
+          statusBox.innerHTML = `
+            <p class="font-bold"><i class="fa-solid fa-circle-check text-green-600 mr-1"></i> Message Sent to ishraoffice123@gmail.com!</p>
+            <p class="text-xs mt-1">Thank you for contacting The Little Star School. We will respond within 24 working hours.</p>
+          `;
+          form.reset();
+        } else {
+          throw new Error("Fallback needed");
+        }
+      } catch (e) {
+        statusBox.classList.remove("hidden");
+        statusBox.className = "rounded-2xl p-4 text-sm bg-blue-50 border border-blue-200 text-blue-900";
+        statusBox.innerHTML = `
+          <p class="font-bold">Ready to send to ishraoffice123@gmail.com</p>
+          <a href="${mailtoLink}" class="inline-flex items-center gap-2 mt-2 bg-blue-600 text-white font-bold px-4 py-2 rounded-xl text-xs">
+            <i class="fa-solid fa-envelope"></i> Complete Email Send
+          </a>
+        `;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalBtnHTML;
+      }
+    }
+
+    // =========================================================================
+    // 3. PAGE VIEWS (LENGTHY HOME + ABOUT, SERVICES, PROJECTS, GALLERY, CONTACT)
+    // =========================================================================
+
+    function renderHomePage() {
+      return `
+        <!-- 1. AUTO-SLIDING 3-SLIDE HERO CAROUSEL -->
+        <section class="relative w-full h-[560px] sm:h-[640px] lg:h-[700px] overflow-hidden bg-slate-900" aria-label="Hero Carousel">
+          ${SCHOOL_IMAGES.heroSlides.map((slide, idx) => `
+            <div class="hero-slide ${idx === 0 ? 'active' : 'inactive'} absolute inset-0 w-full h-full" data-slide-index="${idx}">
+              <img src="${slide.image}" alt="${slide.title}" class="slide-bg w-full h-full object-cover object-center" />
+              <div class="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-900/65 to-slate-900/25"></div>
+              <div class="relative z-10 max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center">
+                <div class="max-w-2xl text-white space-y-5">
+                  <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide shadow-lg
+                    ${slide.accentColor === 'green' ? 'bg-green-600/90 text-white' : slide.accentColor === 'blue' ? 'bg-blue-600/90 text-white' : 'bg-orange-500/95 text-white'}">
+                    <i class="fa-solid fa-star text-yellow-300"></i> ${slide.badge}
+                  </span>
+                  <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight drop-shadow-md">
+                    ${slide.title}
+                  </h1>
+                  <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl">
+                    ${slide.subtitle}
+                  </p>
+                  <div class="pt-2 flex flex-wrap items-center gap-4">
+                    <button onclick="openAdmissionModal()" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-green-600 hover:to-green-700 text-white font-bold text-sm sm:text-base shadow-xl shadow-orange-500/30 transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+                      <i class="fa-solid fa-graduation-cap"></i>
+                      <span>${slide.primaryBtnText}</span>
+                    </button>
+                    <a href="${slide.secondaryRoute}" data-route="${slide.secondaryRoute}" class="px-7 py-3.5 rounded-full bg-white/15 hover:bg-white text-white hover:text-blue-700 backdrop-blur-md border border-white/40 font-bold text-sm sm:text-base transition-all flex items-center gap-2">
+                      <span>${slide.secondaryBtnText}</span>
+                      <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+
+          <!-- Prev / Next Controls -->
+          <button onclick="changeHeroSlide(-1)" aria-label="Previous Slide" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/20 hover:bg-orange-500 text-white backdrop-blur-md flex items-center justify-center transition shadow-lg">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button onclick="changeHeroSlide(1)" aria-label="Next Slide" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/20 hover:bg-green-600 text-white backdrop-blur-md flex items-center justify-center transition shadow-lg">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+
+          <!-- Slide Indicators -->
+          <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 bg-slate-950/40 backdrop-blur-md px-4 py-2 rounded-full">
+            ${SCHOOL_IMAGES.heroSlides.map((_, idx) => `
+              <button onclick="goToHeroSlide(${idx})" aria-label="Slide ${idx + 1}" class="hero-dot h-3 rounded-full transition-all ${idx === 0 ? 'w-9 bg-orange-500' : 'w-3 bg-white/60 hover:bg-white'}"></button>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- 2. QUICK STATS & TRUST HIGHLIGHTS BAR -->
+        <section class="relative z-20 -mt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <div class="bg-white rounded-3xl p-6 shadow-xl border-b-4 border-green-500 flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-green-100 text-green-600 flex items-center justify-center text-2xl shrink-0">
+                <i class="fa-solid fa-children"></i>
+              </div>
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-bold text-slate-800">Nursery–5th</p>
+                <p class="text-xs sm:text-sm font-medium text-slate-500">Complete Foundation</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-3xl p-6 shadow-xl border-b-4 border-orange-500 flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-2xl shrink-0">
+                <i class="fa-solid fa-user-graduate"></i>
+              </div>
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-bold text-slate-800">15 : 1</p>
+                <p class="text-xs sm:text-sm font-medium text-slate-500">Student-Teacher Ratio</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-3xl p-6 shadow-xl border-b-4 border-blue-500 flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl shrink-0">
+                <i class="fa-solid fa-shield-heart"></i>
+              </div>
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-bold text-slate-800">100% Safe</p>
+                <p class="text-xs sm:text-sm font-medium text-slate-500">CCTV & GPS Transport</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-3xl p-6 shadow-xl border-b-4 border-green-600 flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-green-100 text-green-700 flex items-center justify-center text-2xl shrink-0">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-bold text-slate-800">Smart Labs</p>
+                <p class="text-xs sm:text-sm font-medium text-slate-500">Activity-Based Learning</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. WELCOME & ABOUT THE LITTLE STAR SCHOOL SECTION -->
+        <section class="py-20 bg-slate-50">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <!-- Image Collage -->
+              <div class="lg:col-span-6 relative">
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                  <img src="${SCHOOL_IMAGES.aboutMain}" alt="Teacher guiding students at The Little Star School" class="w-full h-[420px] object-cover" />
+                </div>
+                <div class="hidden sm:block absolute -bottom-8 -right-6 w-60 rounded-3xl overflow-hidden shadow-2xl border-4 border-white animate-float">
+                  <img src="${SCHOOL_IMAGES.aboutSecondary}" alt="Happy primary school kids reading" class="w-full h-44 object-cover" />
+                </div>
+                <div class="absolute top-5 left-5 bg-orange-500 text-white px-5 py-3 rounded-2xl shadow-lg">
+                  <p class="font-display text-2xl font-bold leading-none">12+ Years</p>
+                  <p class="text-xs font-semibold uppercase tracking-wider mt-1">Of Educational Excellence</p>
+                </div>
+              </div>
+
+              <!-- Text Content -->
+              <div class="lg:col-span-6 space-y-6">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-green-100 text-green-700 font-bold text-xs uppercase tracking-wider">
+                  Welcome to The Little Star School
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">
+                  Nurturing Curious Hearts & <span class="text-blue-600">Confident</span> <span class="text-orange-500">Young Minds</span>
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                  At <strong>The Little Star School</strong>, we believe the foundational years from <strong>Nursery to 5th Class</strong> shape a child's lifelong attitude toward learning, kindness, and creativity. Our child-centric curriculum blends Montessori play-way methods with modern NEP-aligned primary education.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <div class="flex items-start gap-3 bg-white p-4 rounded-2xl shadow-sm border border-green-100">
+                    <div class="w-10 h-10 rounded-xl bg-green-100 text-green-600 flex items-center justify-center shrink-0">
+                      <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-slate-800">Joyful Play-Way Method</h4>
+                      <p class="text-xs text-slate-500 mt-0.5">Stress-free conceptual learning through stories, games & art.</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-3 bg-white p-4 rounded-2xl shadow-sm border border-blue-100">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                      <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-slate-800">Caring & Trained Faculty</h4>
+                      <p class="text-xs text-slate-500 mt-0.5">Passionate educators trained in early childhood psychology.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="pt-3 flex flex-wrap items-center gap-4">
+                  <a href="/about-us" data-route="/about-us" class="px-7 py-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition flex items-center gap-2">
+                    <span>Read Our Full Story</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </a>
+                  <button onclick="openAdmissionModal()" class="px-7 py-3.5 rounded-full border-2 border-green-600 text-green-700 hover:bg-green-600 hover:text-white font-bold text-sm transition">
+                    Schedule a School Visit
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. ACADEMIC PROGRAMS (NURSERY TO 5TH CLASS) -->
+        <section class="py-20 bg-white">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+              <span class="inline-block px-4 py-1.5 rounded-full bg-orange-100 text-orange-600 font-bold text-xs uppercase tracking-wider">
+                Academic Curriculum (Nursery – Class 5th)
+              </span>
+              <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">
+                Tailored Learning Stages for Every Age
+              </h2>
+              <p class="text-slate-600">
+                From a toddler's first joyful step into Nursery to confident academic readiness in Class 5th, every stage is thoughtfully crafted.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
+              ${SCHOOL_IMAGES.programs.map(prog => {
+                const badgeBg = prog.color === 'green' ? 'bg-green-600' : prog.color === 'orange' ? 'bg-orange-500' : 'bg-blue-600';
+                const borderHover = prog.color === 'green' ? 'hover:border-green-400' : prog.color === 'orange' ? 'hover:border-orange-400' : 'hover:border-blue-400';
+                return `
+                  <div class="group bg-slate-50 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl border-2 border-transparent ${borderHover} transition-all flex flex-col">
+                    <div class="relative h-52 overflow-hidden">
+                      <img src="${prog.image}" alt="${prog.grade}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      <span class="absolute top-3 left-3 ${badgeBg} text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                        ${prog.tag}
+                      </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                      <div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">${prog.grade}</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">${prog.summary}</p>
+                        <ul class="space-y-2 mb-6">
+                          ${prog.highlights.map(item => `
+                            <li class="text-xs font-semibold text-slate-700 flex items-center gap-2">
+                              <i class="fa-solid fa-circle-check text-green-600"></i> ${item}
+                            </li>
+                          `).join('')}
+                        </ul>
+                      </div>
+                      <button onclick="openAdmissionModal('${prog.grade.split(' ')[0]}')" class="w-full py-2.5 rounded-xl bg-white border border-slate-200 group-hover:bg-gradient-to-r group-hover:from-green-600 group-hover:to-blue-600 group-hover:text-white group-hover:border-transparent font-bold text-xs uppercase tracking-wider text-slate-700 transition">
+                        Apply for ${prog.grade.split(' ')[0]}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. OUR SERVICES & CAMPUS FACILITIES PREVIEW -->
+        <section class="py-20 bg-gradient-to-br from-blue-50 via-green-50/60 to-orange-50/70">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+              <div class="max-w-2xl space-y-3">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs uppercase tracking-wider">
+                  Campus Facilities & Student Services
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">
+                  World-Class Care, Safety & Modern Amenities
+                </h2>
+              </div>
+              <a href="/our-services" data-route="/our-services" class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-full text-sm shadow-md transition self-start md:self-auto">
+                <span>View All Services</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              ${SCHOOL_IMAGES.services.slice(0, 3).map(srv => `
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-xl transition group">
+                  <div class="relative h-56 overflow-hidden">
+                    <img src="${srv.image}" alt="${srv.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent"></div>
+                    <span class="absolute bottom-4 left-4 bg-white/95 text-slate-900 text-xs font-bold px-3 py-1 rounded-full">
+                      <i class="fa-solid ${srv.icon} text-orange-500 mr-1"></i> ${srv.category}
+                    </span>
+                  </div>
+                  <div class="p-6">
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">${srv.title}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">${srv.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. STUDENT PROJECTS & CO-CURRICULAR SHOWCASE -->
+        <section class="py-20 bg-white">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+              <span class="inline-block px-4 py-1.5 rounded-full bg-green-100 text-green-700 font-bold text-xs uppercase tracking-wider">
+                Learning By Doing • Our Projects
+              </span>
+              <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">
+                Creative Projects Built by Our Little Stars
+              </h2>
+              <p class="text-slate-600">
+                We encourage hands-on curiosity through eco-gardening, science exhibitions, math games, and cultural showcases.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              ${SCHOOL_IMAGES.projects.slice(0, 2).map(proj => `
+                <div class="bg-slate-50 rounded-3xl overflow-hidden shadow-md border border-slate-100 flex flex-col sm:flex-row">
+                  <div class="sm:w-2/5 h-60 sm:h-auto overflow-hidden">
+                    <img src="${proj.image}" alt="${proj.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                  </div>
+                  <div class="p-6 sm:w-3/5 flex flex-col justify-between">
+                    <div>
+                      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-orange-100 text-orange-700 mb-2">
+                        ${proj.badge}
+                      </span>
+                      <h3 class="text-xl font-bold text-slate-900 mb-2">${proj.title}</h3>
+                      <p class="text-sm text-slate-600 leading-relaxed mb-4">${proj.desc}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-slate-200">
+                      <span class="text-xs font-bold text-blue-700"><i class="fa-solid fa-users mr-1"></i> ${proj.grade}</span>
+                      <a href="/our-projects" data-route="/our-projects" class="text-xs font-bold text-green-700 hover:text-orange-600">Explore More →</a>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. GALLERY PREVIEW SECTION -->
+        <section class="py-20 bg-slate-900 text-white">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+              <div>
+                <span class="inline-block px-4 py-1.5 rounded-full bg-orange-500/20 text-orange-300 font-bold text-xs uppercase tracking-wider mb-2">
+                  Life at The Little Star School
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold">Captured Moments of Joy & Discovery</h2>
+              </div>
+              <a href="/gallery" data-route="/gallery" class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-full text-sm transition self-start md:self-auto">
+                <span>Open Full Gallery</span>
+                <i class="fa-solid fa-images"></i>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              ${SCHOOL_IMAGES.gallery.slice(0, 4).map(item => `
+                <div onclick="openLightbox(${item.id})" class="group relative rounded-3xl overflow-hidden cursor-pointer aspect-square shadow-xl">
+                  <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent opacity-80 group-hover:opacity-95 transition"></div>
+                  <div class="absolute bottom-4 left-4 right-4">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-green-400">${item.category}</span>
+                    <h4 class="text-base font-bold text-white leading-snug">${item.title}</h4>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. PARENT TESTIMONIALS -->
+        <section class="py-20 bg-gradient-to-b from-white to-green-50/50">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+              <span class="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs uppercase tracking-wider">
+                Parents Love Us
+              </span>
+              <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">What Our School Parents Say</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              ${SCHOOL_IMAGES.testimonials.map((t, i) => `
+                <div class="bg-white p-7 rounded-3xl shadow-lg border-t-4 ${i === 0 ? 'border-green-500' : i === 1 ? 'border-orange-500' : 'border-blue-500'} flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center gap-1 text-orange-400 mb-4 text-sm">
+                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm sm:text-base italic leading-relaxed mb-6">"${t.quote}"</p>
+                  </div>
+                  <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                    <img src="${t.avatar}" alt="${t.name}" class="w-12 h-12 rounded-full object-cover border-2 border-green-500" />
+                    <div>
+                      <h4 class="font-bold text-slate-900 text-sm">${t.name}</h4>
+                      <p class="text-xs text-slate-500">${t.role}</p>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. EMBEDDED ADMISSION INQUIRY SECTION ON HOME PAGE -->
+        <section id="home-admission-section" class="py-20 bg-gradient-to-r from-green-700 via-blue-700 to-orange-600">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div class="lg:col-span-5 text-white space-y-5">
+                <span class="inline-block bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+                  Admissions Open • Nursery to 5th Class
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
+                  Give Your Child the Brightest Start Today!
+                </h2>
+                <p class="text-white/90 text-base leading-relaxed">
+                  Fill out our quick online admission form. Your inquiry goes directly to our admissions office, and our counselor will guide you through school tours, fee details, and interaction dates.
+                </p>
+                <div class="space-y-3 pt-2 text-sm">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center"><i class="fa-solid fa-phone"></i></div>
+                    <div>
+                      <p class="text-xs text-white/75">Admissions Helpline</p>
+                      <a href="tel:+917275061992" class="font-bold text-lg">+91 72750 61992</a>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center"><i class="fa-solid fa-envelope"></i></div>
+                    <div>
+                      <p class="text-xs text-white/75">Official School Email</p>
+                      <a href="mailto:info@thelittlestar.com" class="font-bold text-base">info@thelittlestar.com</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <h3 class="text-2xl font-bold text-slate-900 mb-1">Online Admission Inquiry Form</h3>
+                <p class="text-xs text-slate-500 mb-5">Complete the details below to submit directly to our admissions team.</p>
+                ${getAdmissionFormHTML("home")}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAboutPage() {
+      return `
+        <!-- Page Banner -->
+        <section class="relative py-20 bg-slate-900 text-white overflow-hidden">
+          <img src="${SCHOOL_IMAGES.aboutMain}" alt="About The Little Star School" class="absolute inset-0 w-full h-full object-cover opacity-35" />
+          <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block bg-green-600 text-white text-xs font-bold uppercase px-4 py-1.5 rounded-full mb-3">Who We Are</span>
+            <h1 class="text-4xl sm:text-5xl font-bold mb-3">About The Little Star School</h1>
+            <p class="text-slate-200 max-w-2xl mx-auto">Building joyful foundations from Nursery to Class 5th with compassion, innovation, and strong moral values.</p>
+          </div>
+        </section>
+
+        <!-- Vision & Mission -->
+        <section class="py-20 bg-white">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div class="space-y-5">
+                <span class="text-orange-600 font-bold text-xs uppercase tracking-wider">Our Philosophy</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">Every Child Has a Unique Spark Waiting to Shine</h2>
+                <p class="text-slate-600 leading-relaxed">
+                  Founded with a dream to make primary education joyful rather than stressful, <strong>The Little Star School</strong> caters exclusively to early and primary learners from <strong>Nursery, LKG, UKG through Class 5th</strong>.
+                </p>
+                <p class="text-slate-600 leading-relaxed">
+                  Our classrooms are vibrant, interactive spaces where children ask questions freely, learn through hands-on experiments, build strong communication skills in English and Hindi, and develop empathy for society and nature.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <div class="p-5 rounded-2xl bg-green-50 border border-green-200">
+                    <h4 class="font-bold text-green-800 text-lg mb-1"><i class="fa-solid fa-eye mr-1.5"></i> Our Vision</h4>
+                    <p class="text-xs text-slate-700 leading-relaxed">To nurture confident, compassionate, and creative lifelong learners who lead with integrity.</p>
+                  </div>
+                  <div class="p-5 rounded-2xl bg-blue-50 border border-blue-200">
+                    <h4 class="font-bold text-blue-800 text-lg mb-1"><i class="fa-solid fa-bullseye mr-1.5"></i> Our Mission</h4>
+                    <p class="text-xs text-slate-700 leading-relaxed">To deliver child-centric, activity-based education in a safe, inclusive, and joyful campus.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-orange-100">
+                <img src="${SCHOOL_IMAGES.aboutSecondary}" alt="Students learning together" class="w-full h-[420px] object-cover" />
+              </div>
+            </div>
+
+            <!-- Principal Message -->
+            <div class="bg-gradient-to-r from-green-50 via-blue-50 to-orange-50 rounded-3xl p-8 sm:p-12 border border-slate-200 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-4">
+                <img src="${SCHOOL_IMAGES.principal}" alt="Principal of The Little Star School" class="w-full h-80 object-cover rounded-3xl shadow-lg border-4 border-white" />
+              </div>
+              <div class="lg:col-span-8 space-y-4">
+                <span class="inline-block bg-orange-500 text-white text-xs font-bold uppercase px-3 py-1 rounded-full">From the Principal's Desk</span>
+                <h3 class="text-2xl sm:text-3xl font-bold text-slate-900">"We Don't Just Teach Lessons — We Inspire Curiosity."</h3>
+                <p class="text-slate-600 leading-relaxed">
+                  "Dear Parents, choosing your child's first school is one of the most important decisions you will ever make. At The Little Star School, we promise to treat your little one with warmth, patience, and encouragement every single day. From learning phonics in Nursery to presenting science projects in Class 5th, we celebrate every milestone."
+                </p>
+                <div class="pt-2">
+                  <p class="font-bold text-slate-900 text-lg">Mrs. Sunita Verma, M.Ed.</p>
+                  <p class="text-sm text-green-700 font-semibold">Principal, The Little Star School</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderServicesPage() {
+      return `
+        <section class="relative py-20 bg-slate-900 text-white overflow-hidden">
+          <img src="${SCHOOL_IMAGES.services[0].image}" alt="Our Services" class="absolute inset-0 w-full h-full object-cover opacity-35" />
+          <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block bg-blue-600 text-white text-xs font-bold uppercase px-4 py-1.5 rounded-full mb-3">Facilities & Programs</span>
+            <h1 class="text-4xl sm:text-5xl font-bold mb-3">Our Services & Campus Facilities</h1>
+            <p class="text-slate-200 max-w-2xl mx-auto">Thoughtfully designed academic, creative, safety, and transport services for Nursery to Class 5th students.</p>
+          </div>
+        </section>
+
+        <section class="py-20 bg-slate-50">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              ${SCHOOL_IMAGES.services.map(srv => `
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition flex flex-col">
+                  <div class="relative h-60 overflow-hidden">
+                    <img src="${srv.image}" alt="${srv.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                    <span class="absolute top-4 left-4 bg-white/95 text-slate-900 text-xs font-bold px-3.5 py-1.5 rounded-full shadow">
+                      <i class="fa-solid ${srv.icon} text-orange-500 mr-1.5"></i> ${srv.category}
+                    </span>
+                  </div>
+                  <div class="p-7 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3 class="text-xl font-bold text-slate-900 mb-3">${srv.title}</h3>
+                      <p class="text-sm text-slate-600 leading-relaxed mb-5">${srv.desc}</p>
+                    </div>
+                    <button onclick="openAdmissionModal()" class="w-full py-2.5 rounded-xl bg-green-50 hover:bg-green-600 text-green-700 hover:text-white font-bold text-xs uppercase tracking-wider transition">
+                      Enquire About This Facility
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderProjectsPage() {
+      return `
+        <section class="relative py-20 bg-slate-900 text-white overflow-hidden">
+          <img src="${SCHOOL_IMAGES.projects[1].image}" alt="Our Student Projects" class="absolute inset-0 w-full h-full object-cover opacity-35" />
+          <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block bg-orange-500 text-white text-xs font-bold uppercase px-4 py-1.5 rounded-full mb-3">Experiential Learning</span>
+            <h1 class="text-4xl sm:text-5xl font-bold mb-3">Our Student Projects & Initiatives</h1>
+            <p class="text-slate-200 max-w-2xl mx-auto">Discover how our young stars turn classroom lessons into real-world science models, green gardens, and art exhibitions.</p>
+          </div>
+        </section>
+
+        <section class="py-20 bg-white">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              ${SCHOOL_IMAGES.projects.map(proj => `
+                <div class="bg-slate-50 rounded-3xl overflow-hidden shadow-lg border border-slate-100 flex flex-col">
+                  <div class="relative h-72 overflow-hidden">
+                    <img src="${proj.image}" alt="${proj.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                    <span class="absolute top-4 left-4 bg-green-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow">
+                      ${proj.badge}
+                    </span>
+                  </div>
+                  <div class="p-7 flex-1 flex flex-col justify-between">
+                    <div>
+                      <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">${proj.grade}</span>
+                      <h3 class="text-2xl font-bold text-slate-900 mt-1 mb-3">${proj.title}</h3>
+                      <p class="text-slate-600 text-sm leading-relaxed mb-6">${proj.desc}</p>
+                    </div>
+                    <button onclick="openAdmissionModal()" class="self-start px-6 py-2.5 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs uppercase tracking-wider transition">
+                      Join Our Next Student Expo
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderGalleryPage(activeCategory = "All") {
+      const categories = ["All", "Classroom", "Art & Craft", "Science & Lab", "Sports & Play", "Events"];
+      const filtered = activeCategory === "All"
+        ? SCHOOL_IMAGES.gallery
+        : SCHOOL_IMAGES.gallery.filter(g => g.category === activeCategory);
+
+      return `
+        <section class="relative py-20 bg-slate-900 text-white overflow-hidden">
+          <img src="${SCHOOL_IMAGES.gallery[0].image}" alt="School Photo Gallery" class="absolute inset-0 w-full h-full object-cover opacity-35" />
+          <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block bg-green-600 text-white text-xs font-bold uppercase px-4 py-1.5 rounded-full mb-3">Campus Memories</span>
+            <h1 class="text-4xl sm:text-5xl font-bold mb-3">Photo Gallery</h1>
+            <p class="text-slate-200 max-w-2xl mx-auto">A glimpse into daily classroom smiles, science labs, sports days, and colorful celebrations.</p>
+          </div>
+        </section>
+
+        <section class="py-16 bg-slate-50">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Category Filter Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+              ${categories.map(cat => `
+                <button onclick="filterGallery('${cat}')"
+                  class="px-5 py-2.5 rounded-full text-sm font-bold transition shadow-sm ${
+                    activeCategory === cat
+                      ? 'bg-gradient-to-r from-green-600 to-blue-600 text-white shadow-md'
+                      : 'bg-white text-slate-700 hover:bg-orange-50 hover:text-orange-600 border border-slate-200'
+                  }">
+                  ${cat}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${filtered.map(item => `
+                <div onclick="openLightbox(${item.id})" class="group bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl cursor-pointer transition">
+                  <div class="relative h-64 overflow-hidden">
+                    <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                    <div class="absolute inset-0 bg-slate-900/20 group-hover:bg-slate-900/40 transition flex items-center justify-center">
+                      <span class="w-11 h-11 rounded-full bg-white/90 text-orange-600 flex items-center justify-center opacity-0 group-hover:opacity-100 transform scale-75 group-hover:scale-100 transition">
+                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="p-5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-green-600">${item.category}</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-0.5">${item.title}</h3>
+                    <p class="text-xs text-slate-500 mt-1">${item.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderContactPage() {
+      return `
+        <section class="relative py-20 bg-slate-900 text-white overflow-hidden">
+          <img src="${SCHOOL_IMAGES.heroSlides[1].image}" alt="Contact The Little Star School" class="absolute inset-0 w-full h-full object-cover opacity-35" />
+          <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block bg-orange-500 text-white text-xs font-bold uppercase px-4 py-1.5 rounded-full mb-3">We're Here to Help</span>
+            <h1 class="text-4xl sm:text-5xl font-bold mb-3">Contact Us & Admissions</h1>
+            <p class="text-slate-200 max-w-2xl mx-auto">Reach out for Nursery to 5th Class admissions, campus visits, or general parent inquiries.</p>
+          </div>
+        </section>
+
+        <section class="py-20 bg-slate-50">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Quick Contact Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+              <div class="bg-white p-7 rounded-3xl shadow-md border-b-4 border-green-500 text-center">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-green-100 text-green-600 flex items-center justify-center text-2xl mb-4">
+                  <i class="fa-solid fa-phone-volume"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">Call Admissions Desk</h3>
+                <p class="text-xs text-slate-500 mt-1 mb-3">Mon – Sat: 8:00 AM to 4:00 PM</p>
+                <a href="tel:+917275061992" class="text-lg font-bold text-green-700 hover:text-orange-600">+91 72750 61992</a>
+              </div>
+
+              <div class="bg-white p-7 rounded-3xl shadow-md border-b-4 border-blue-500 text-center">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl mb-4">
+                  <i class="fa-solid fa-envelope-open-text"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">Official School Email</h3>
+                <p class="text-xs text-slate-500 mt-1 mb-3">Write to us anytime</p>
+                <a href="mailto:info@thelittlestar.com" class="text-lg font-bold text-blue-700 hover:text-orange-600">info@thelittlestar.com</a>
+              </div>
+
+              <div class="bg-white p-7 rounded-3xl shadow-md border-b-4 border-orange-500 text-center">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-2xl mb-4">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">School Campus</h3>
+                <p class="text-xs text-slate-500 mt-1 mb-3">Nursery to 5th Class Wing</p>
+                <p class="text-sm font-bold text-slate-800">Sunshine Knowledge Avenue, Education Enclave</p>
+              </div>
+            </div>
+
+            <!-- Two Column Forms: General Message + Direct Admission Form -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+              <!-- General Contact Form -->
+              <div class="bg-white rounded-3xl p-7 sm:p-9 shadow-xl border border-slate-100">
+                <span class="inline-block bg-blue-100 text-blue-700 text-xs font-bold uppercase px-3 py-1 rounded-full mb-2">General Message</span>
+                <h2 class="text-2xl font-bold text-slate-900 mb-2">Send Us a Quick Message</h2>
+                <p class="text-xs text-slate-500 mb-6">Your message will be routed directly to our office email (<span class="font-semibold">ishraoffice123@gmail.com</span>).</p>
+
+                <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                  <div>
+                    <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Your Full Name *</label>
+                    <input type="text" name="name" required placeholder="Enter your name"
+                      class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 outline-none text-sm" />
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Phone Number *</label>
+                      <input type="tel" name="phone" required placeholder="+91 98765 43210"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 outline-none text-sm" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Email Address *</label>
+                      <input type="email" name="email" required placeholder="you@example.com"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 outline-none text-sm" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Subject *</label>
+                    <input type="text" name="subject" required placeholder="e.g., Campus Visit / Fee Details / Transport"
+                      class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 outline-none text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Message *</label>
+                    <textarea name="message" rows="4" required placeholder="How can we help you?"
+                      class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 outline-none text-sm"></textarea>
+                  </div>
+
+                  <div id="contact-form-status" class="hidden rounded-2xl p-4 text-sm"></div>
+
+                  <button type="submit" id="contact-submit-btn"
+                    class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Send Message</span>
+                  </button>
+                </form>
+              </div>
+
+              <!-- Admission Inquiry Form -->
+              <div class="bg-white rounded-3xl p-7 sm:p-9 shadow-xl border-2 border-orange-200">
+                <span class="inline-block bg-orange-100 text-orange-700 text-xs font-bold uppercase px-3 py-1 rounded-full mb-2">Admissions 2026–27</span>
+                <h2 class="text-2xl font-bold text-slate-900 mb-2">Student Admission Application</h2>
+                <p class="text-xs text-slate-500 mb-6">Apply for Nursery, LKG, UKG, or Class 1st to 5th.</p>
+                ${getAdmissionFormHTML("contactpage")}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 4. HERO SLIDER ENGINE & CLIENT-SIDE HISTORY ROUTING (NO '#' IN URLS)
+    // =========================================================================
+    let currentSlide = 0;
+    let slideInterval = null;
+
+    function startHeroSlider() {
+      stopHeroSlider();
+      slideInterval = setInterval(() => {
+        changeHeroSlide(1);
+      }, 4800);
+    }
+
+    function stopHeroSlider() {
+      if (slideInterval) {
+        clearInterval(slideInterval);
+        slideInterval = null;
+      }
+    }
+
+    function changeHeroSlide(direction) {
+      const slides = document.querySelectorAll(".hero-slide");
+      if (!slides.length) return;
+      currentSlide = (currentSlide + direction + slides.length) % slides.length;
+      updateSlideUI();
+    }
+
+    function goToHeroSlide(index) {
+      currentSlide = index;
+      updateSlideUI();
+      startHeroSlider();
+    }
+
+    function updateSlideUI() {
+      const slides = document.querySelectorAll(".hero-slide");
+      const dots = document.querySelectorAll(".hero-dot");
+      slides.forEach((slide, idx) => {
+        if (idx === currentSlide) {
+          slide.classList.remove("inactive");
+          slide.classList.add("active");
+        } else {
+          slide.classList.remove("active");
+          slide.classList.add("inactive");
+        }
+      });
+      dots.forEach((dot, idx) => {
+        if (idx === currentSlide) {
+          dot.className = "hero-dot h-3 w-9 rounded-full bg-orange-500 transition-all";
+        } else {
+          dot.className = "hero-dot h-3 w-3 rounded-full bg-white/60 hover:bg-white transition-all";
+        }
+      });
+    }
+
+    function filterGallery(category) {
+      const app = document.getElementById("app-content");
+      app.innerHTML = renderGalleryPage(category);
+    }
+
+    function navigateTo(route, pushHistory = true) {
+      const normalized = route || "/";
+      const app = document.getElementById("app-content");
+
+      stopHeroSlider();
+      currentSlide = 0;
+
+      if (normalized === "/about-us") {
+        app.innerHTML = renderAboutPage();
+        document.title = "About Us | The Little Star School";
+      } else if (normalized === "/our-services") {
+        app.innerHTML = renderServicesPage();
+        document.title = "Our Services | The Little Star School";
+      } else if (normalized === "/our-projects") {
+        app.innerHTML = renderProjectsPage();
+        document.title = "Our Projects | The Little Star School";
+      } else if (normalized === "/gallery") {
+        app.innerHTML = renderGalleryPage("All");
+        document.title = "Gallery | The Little Star School";
+      } else if (normalized === "/contact-us") {
+        app.innerHTML = renderContactPage();
+        document.title = "Contact Us | The Little Star School";
+      } else {
+        app.innerHTML = renderHomePage();
+        document.title = "The Little Star School | Nursery to 5th Class";
+        startHeroSlider();
+      }
+
+      // Update active nav link highlights
+      document.querySelectorAll(".nav-item").forEach(link => {
+        const linkRoute = link.getAttribute("data-route");
+        if (linkRoute === normalized) {
+          link.classList.add("nav-link-active");
+        } else {
+          link.classList.remove("nav-link-active");
+        }
+      });
+
+      // Clean History API pushState (safely wrapped for sandboxed preview environments)
+      if (pushHistory) {
+        try {
+          window.history.pushState({ route: normalized }, "", normalized);
+        } catch (e) {
+          // Safe fallback when hosted inside srcdoc/sandboxed iframe
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 5. MODALS (ADMISSION MODAL & GALLERY LIGHTBOX) & MOBILE MENU
+    // =========================================================================
+    function openAdmissionModal(preselectClass = "") {
+      const modal = document.getElementById("admission-modal");
+      const container = document.getElementById("modal-form-container");
+      container.innerHTML = getAdmissionFormHTML("modal");
+
+      if (preselectClass) {
+        const select = container.querySelector('select[name="class_applying"]');
+        if (select) {
+          for (let opt of select.options) {
+            if (opt.value.toLowerCase().includes(preselectClass.toLowerCase())) {
+              select.value = opt.value;
+              break;
+            }
+          }
+        }
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeAdmissionModal() {
+      const modal = document.getElementById("admission-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function openLightbox(itemId) {
+      const item = SCHOOL_IMAGES.gallery.find(g => g.id === itemId);
+      if (!item) return;
+      document.getElementById("lightbox-img").src = item.image;
+      document.getElementById("lightbox-tag").textContent = item.category;
+      document.getElementById("lightbox-title").textContent = item.title;
+      document.getElementById("lightbox-desc").textContent = item.desc;
+
+      const lb = document.getElementById("lightbox-modal");
+      lb.classList.remove("hidden");
+      lb.classList.add("flex");
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById("lightbox-modal");
+      lb.classList.add("hidden");
+      lb.classList.remove("flex");
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById("mobile-menu");
+      if (typeof forceState === "boolean") {
+        menu.classList.toggle("hidden", !forceState);
+      } else {
+        menu.classList.toggle("hidden");
+      }
+    }
+
+    // Intercept SPA navigation clicks globally
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("a[data-route]");
+      if (link) {
+        e.preventDefault();
+        const route = link.getAttribute("data-route");
+        toggleMobileMenu(false);
+        navigateTo(route, true);
+      }
+    });
+
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      toggleMobileMenu();
+    });
+
+    window.addEventListener("popstate", (e) => {
+      const route = (e.state && e.state.route) || window.location.pathname || "/";
+      navigateTo(route, false);
+    });
+
+    // Initialize on load
+    window.addEventListener("DOMContentLoaded", () => {
+      const validRoutes = ["/", "/about-us", "/our-services", "/our-projects", "/gallery", "/contact-us"];
+      const initialPath = validRoutes.includes(window.location.pathname) ? window.location.pathname : "/";
+      navigateTo(initialPath, false);
+    });
+  </script>
+</body>
+</html>
